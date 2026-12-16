@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261216-102759-F71A-TihanyConjectureDeletingEdgeEndpoints",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "844d56b6bdcc0b61b5ad05dd8f5a617b91e2d361b53fa29c406d4f920db2be4e",
+      "source": {
+        "revision": "a69e8b0ef10c5a17a2c0041d5fd964a71fd80126",
+        "path": "README.md",
+        "sha256": "66afe76ed6b9c815b92e63733ff5859a948d136ad5008612bd114b1ea77a1d25",
+        "authors": [
+          "László Lovász"
+        ],
+        "locator": "Paul Erdős, Problem 2, Theory of Graphs (1968), printed page 361, final paragraph beginning “Lovász further remarks”.",
+        "prior_credit": "Lovász proposed this case in the account published by Erdős. Brown and Jung are credited for the case of chromatic number four and for the separate partition of five-chromatic graphs into two parts of chromatic number at least three. Mozhan and Stiebitz independently settled the edge endpoint case at chromatic number five. Balogh, Kostochka, Prince, and Stiebitz proved the partition conjecture for quasi-line graphs and for graphs with independence number two. Rolek and Song proved the double-critical conjecture through chromatic number eight for claw-free graphs. Song proved the partition conjecture under specified forbidden induced cycle conditions in 2019 and for even-hole-free graphs in a 2026 preprint."
+      },
+      "reading": {
+        "en": {
+          "statement": "Does every such graph contain an edge $uv$ for which deleting both endpoints leaves an induced subgraph with chromatic number at least $k-1$?\n\n$$\\chi\\bigl(G[V(G)\\setminus\\{u,v\\}]\\bigr)\\ge k-1.$$",
+          "title": "The edge endpoint case of the Erdős–Lovász Tihany conjecture",
+          "value": "The proposition isolates the double-critical graph problem from the general partition conjecture. A proof would cover every finite simple graph satisfying the hypotheses. A counterexample would require every edge to lose exactly two colors when its endpoints are deleted."
+        },
+        "zh": {
+          "statement": "每个满足假设的图是否都有一条边 $uv$，删去它的两个端点后，余下的诱导子图的色数至少为 $k-1$？\n\n$$\\chi\\bigl(G[V(G)\\setminus\\{u,v\\}]\\bigr)\\ge k-1.$$",
+          "title": "埃尔德什–洛瓦兹蒂豪尼猜想的删边端点特例",
+          "value": "这一命题单独形式化一般划分猜想中的双临界图问题。证明须覆盖所有符合假设的有限简单图。反例须满足删去任意一条边的两个端点后，色数恰好减少二。"
+        }
+      }
+    }
+  }
 }
