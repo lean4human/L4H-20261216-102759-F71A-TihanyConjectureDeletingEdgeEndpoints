@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $k\\ge 3$ be an integer and let $G$ be a finite simple graph",
+      "id": "finite-simple-graph",
+      "lean_fragment": "∀ (V : Type*) [Fintype V] (G : SimpleGraph V) (k : ℕ),\n    3 ≤ k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "with $\\chi(G)=k$",
+      "id": "chromatic-number",
+      "lean_fragment": "G.chromaticNumber = (k : ℕ∞)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "且无 $k$ 个顶点构成的团，即无与 $K_k$ 同构的子图。",
+      "id": "no-k-clique",
+      "lean_fragment": "G.CliqueFree k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does every such graph contain an edge $uv$",
+      "id": "edge-witness",
+      "lean_fragment": "∃ u v : V, G.Adj u v",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "删去它的两个端点后，余下的诱导子图的色数至少为 $k-1$？\n\n$$\\chi\\bigl(G[V(G)\\setminus\\{u,v\\}]\\bigr)\\ge k-1.$$",
+      "id": "remaining-chromatic-bound",
+      "lean_fragment": "((k - 1 : ℕ) : ℕ∞) ≤ (G.induce ({u, v} : Set V)ᶜ).chromaticNumber",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-1aca16082423e3726b64e7eac1f7e85b06eecb99",
+  "reading": {
+    "en": {
+      "contribution": "This formalization states the exact edge-deletion case as a proposition for finite simple graphs. It expresses the witness as an adjacent pair and uses the complement of that pair to describe the remaining induced graph. A counterexample would lose exactly two colors after deletion of the endpoints of every edge.",
+      "credit": "László Lovász posed the edge-deletion case in Paul Erdős’s 1968 account. Brown and Jung are credited for the four-chromatic case, and Bloom’s index credits them with two vertex-disjoint odd cycles in the separate equal-threes case. Mozhan and Stiebitz independently settled the five-chromatic edge-deletion case. Balogh, Kostochka, Prince, and Stiebitz proved the partition conjecture for quasi-line graphs and graphs of independence number two. Rolek and Song’s theorem covers claw-free graphs with chromatic number six through eight. Song proved the partition conjecture for graphs with the specified induced-cycle exclusions in 2019 and for even-hole-free graphs in a 2026 preprint.",
+      "motivation": "The Erdős–Lovász Tihany conjecture asks for a partition meeting two chromatic thresholds. When the first threshold is two, its side contains an edge. The endpoints suffice for that side, and moving its remaining vertices to the other side preserves the chromatic lower bound there.",
+      "statement": "Does every such graph contain an edge $uv$ for which deleting both endpoints leaves an induced subgraph with chromatic number at least $k-1$?\n\n$$\\chi\\bigl(G[V(G)\\setminus\\{u,v\\}]\\bigr)\\ge k-1.$$",
+      "title": "The edge endpoint case of the Erdős–Lovász Tihany conjecture"
+    },
+    "zh": {
+      "contribution": "这一形式化把删边端点特例写成关于有限简单图的命题，用相邻顶点表示见证，并用该顶点对的补集诱导余下子图。在一个反例中，删去任一条边的两个端点都会使色数恰好减少二。",
+      "credit": "拉斯洛·洛瓦兹提出删边端点特例，保罗·埃尔德什于 1968 年发表记述。四色情形归功于 Brown 和 Jung。Bloom 的索引也把两部分门槛均为三时的两个顶点不交奇圈结果归功于两人。Mozhan 与 Stiebitz 各自解决了五色图的删边端点情形。Balogh、Kostochka、Prince 与 Stiebitz 对拟线图和独立数为二的图证明了划分猜想。Rolek 与 Song 的定理适用于色数为六至八的无爪图。Song 在 2019 年对满足指定诱导圈排除条件的图证明了划分猜想，2026 年预印本覆盖无偶洞图。",
+      "motivation": "埃尔德什–洛瓦兹蒂豪尼猜想要求把顶点分成两部分，分别达到规定的色数门槛。若第一部分的门槛是二，其中必有一条边。该边的两个端点已经达到这一门槛，把这一部分的其余顶点移到另一部分仍能维持另一部分的色数下界。",
+      "statement": "每个满足假设的图是否都有一条边 $uv$，删去它的两个端点后，余下的诱导子图的色数至少为 $k-1$？\n\n$$\\chi\\bigl(G[V(G)\\setminus\\{u,v\\}]\\bigr)\\ge k-1.$$",
+      "title": "埃尔德什–洛瓦兹蒂豪尼猜想的删边端点特例"
+    }
+  },
+  "repository": "lean4human/L4H-20261216-102759-F71A-TihanyConjectureDeletingEdgeEndpoints",
+  "review_scope": {
+    "boundary_cases": "色数为零时总有空团，色数为一时有单顶点团，色数为二时有一条边形成的二元团。原题假设本身排除这三种色数。色数为三且无三角形时，可在一个奇圈上选择一条边，删除端点后圈上仍有一条边。",
+    "correspondence": {
+      "conclusion": "Lean 先存在量化两个相邻顶点，再以 `≤` 把自然数 k−1 的扩展自然数嵌入与补集诱导子图的色数比较，方向与原页的 ≥ 一致。",
+      "correspondence": "双语假设、题面和 Lean 逐项对应有限图、色数等式、排除完全子图、边见证、端点删除和余图色数下界。两个固定文件在审核提交上的字节摘要与本地一致。",
+      "definitions": "完全 k 顶点子图对应 `G.CliqueFree k` 所排除的 k 元团。`SimpleGraph` 的相邻关系表示边，`induce` 在两个端点所成集合的补集上保留全部原有邻接。",
+      "hypotheses": "冻结稿以有限简单图为论域，色数等于 k 且没有 k 元团。Lean 以 `Fintype`、`SimpleGraph`、色数等式和 `CliqueFree` 分别表达这些条件。",
+      "reviewer": "site-review-0Jw7rFeaiu_oazEj1pkiag8rU0uy5wnJ0C8yhfjMSqA",
+      "scope": "本条登记只固定问题 2 末段明确写出的删边端点特例。前文的一般划分猜想及两个奇圈情形提供研究背景，现有结果依各引文的图类与色数条件适用。",
+      "source_statement": "印刷第 361 页问题 2 末段以“Lovász further remarks”起首，明确写出 a=2 的特例。每个不含完全 k 顶点子图的 k 色图都须有一条边，使得删去两个端点后所得图的色数至少为 k−1。"
+    },
+    "dependencies": "固定 Lean 文件导入 Mathlib 并用其 `SimpleGraph`、`CliqueFree`、`chromaticNumber` 和 `induce` 定义陈述目标。此次评审核对固定字节和语义对应，正式编译与准入由题仓流程核验。",
+    "domains": "对任何具有 `Fintype` 实例的顶点类型和该类型上的简单图量化。k 取自然数，图的色数和比较中的下界 k−1在扩展自然数中表示。",
+    "nonvacuity": "五圈的色数为三，且没有三元团。对每个更大的 k，将五圈与 k−3 个两两相邻并与整圈相邻的顶点作图的联结，可得色数 k、团数 k−1 的图。",
+    "preparer": "site-publication-1aca16082423e3726b64e7eac1f7e85b06eecb99",
+    "reviewer": "site-review-0Jw7rFeaiu_oazEj1pkiag8rU0uy5wnJ0C8yhfjMSqA",
+    "source_sha256": "4c045160a82e3d34fae689c5eb16230b0204daf9dbf0215e4a8a6ea80af88815",
+    "target_digest": "844d56b6bdcc0b61b5ad05dd8f5a617b91e2d361b53fa29c406d4f920db2be4e"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "László Lovász"
+    ],
+    "locator": "Paul Erdős, Problem 2, Theory of Graphs (1968), printed page 361, final paragraph beginning “Lovász further remarks”.",
+    "path": "README.md",
+    "prior_credit": "Lovász proposed this case in the account published by Erdős. Brown and Jung are credited for the case of chromatic number four and for the separate partition of five-chromatic graphs into two parts of chromatic number at least three. Mozhan and Stiebitz independently settled the edge endpoint case at chromatic number five. Balogh, Kostochka, Prince, and Stiebitz proved the partition conjecture for quasi-line graphs and for graphs with independence number two. Rolek and Song proved the double-critical conjecture through chromatic number eight for claw-free graphs. Song proved the partition conjecture under specified forbidden induced cycle conditions in 2019 and for even-hole-free graphs in a 2026 preprint.",
+    "revision": "1aca16082423e3726b64e7eac1f7e85b06eecb99",
+    "sha256": "4c045160a82e3d34fae689c5eb16230b0204daf9dbf0215e4a8a6ea80af88815"
+  },
+  "source_digest": "4c045160a82e3d34fae689c5eb16230b0204daf9dbf0215e4a8a6ea80af88815",
+  "sources": {
+    "README.md": {
+      "sha256": "4c045160a82e3d34fae689c5eb16230b0204daf9dbf0215e4a8a6ea80af88815"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ (V : Type*) [Fintype V] (G : SimpleGraph V) (k : ℕ),\n    3 ≤ k →\n    G.chromaticNumber = (k : ℕ∞) →\n    G.CliqueFree k →\n    ∃ u v : V, G.Adj u v ∧\n      ((k - 1 : ℕ) : ℕ∞) ≤ (G.induce ({u, v} : Set V)ᶜ).chromaticNumber\n",
+    "state": "preparing",
+    "target_digest": "844d56b6bdcc0b61b5ad05dd8f5a617b91e2d361b53fa29c406d4f920db2be4e"
+  },
+  "target_id": "proposition"
+}
