@@ -15,9 +15,9 @@
       "state": "preparing",
       "target_digest": "844d56b6bdcc0b61b5ad05dd8f5a617b91e2d361b53fa29c406d4f920db2be4e",
       "source": {
-        "revision": "a69e8b0ef10c5a17a2c0041d5fd964a71fd80126",
+        "revision": "1aca16082423e3726b64e7eac1f7e85b06eecb99",
         "path": "README.md",
-        "sha256": "66afe76ed6b9c815b92e63733ff5859a948d136ad5008612bd114b1ea77a1d25",
+        "sha256": "4c045160a82e3d34fae689c5eb16230b0204daf9dbf0215e4a8a6ea80af88815",
         "authors": [
           "László Lovász"
         ],
