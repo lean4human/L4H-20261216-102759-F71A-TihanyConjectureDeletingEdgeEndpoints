@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "844d56b6bdcc0b61b5ad05dd8f5a617b91e2d361b53fa29c406d4f920db2be4e",
-      "source": {
-        "revision": "1aca16082423e3726b64e7eac1f7e85b06eecb99",
-        "path": "README.md",
-        "sha256": "4c045160a82e3d34fae689c5eb16230b0204daf9dbf0215e4a8a6ea80af88815",
-        "authors": [
-          "László Lovász"
-        ],
-        "locator": "Paul Erdős, Problem 2, Theory of Graphs (1968), printed page 361, final paragraph beginning “Lovász further remarks”.",
-        "prior_credit": "Lovász proposed this case in the account published by Erdős. Brown and Jung are credited for the case of chromatic number four and for the separate partition of five-chromatic graphs into two parts of chromatic number at least three. Mozhan and Stiebitz independently settled the edge endpoint case at chromatic number five. Balogh, Kostochka, Prince, and Stiebitz proved the partition conjecture for quasi-line graphs and for graphs with independence number two. Rolek and Song proved the double-critical conjecture through chromatic number eight for claw-free graphs. Song proved the partition conjecture under specified forbidden induced cycle conditions in 2019 and for even-hole-free graphs in a 2026 preprint."
-      },
       "reading": {
         "en": {
           "statement": "Does every such graph contain an edge $uv$ for which deleting both endpoints leaves an induced subgraph with chromatic number at least $k-1$?\n\n$$\\chi\\bigl(G[V(G)\\setminus\\{u,v\\}]\\bigr)\\ge k-1.$$",
@@ -35,7 +23,43 @@
           "title": "埃尔德什–洛瓦兹蒂豪尼猜想的删边端点特例",
           "value": "这一命题单独形式化一般划分猜想中的双临界图问题。证明须覆盖所有符合假设的有限简单图。反例须满足删去任意一条边的两个端点后，色数恰好减少二。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "色数为零时总有空团，色数为一时有单顶点团，色数为二时有一条边形成的二元团。原题假设本身排除这三种色数。色数为三且无三角形时，可在一个奇圈上选择一条边，删除端点后圈上仍有一条边。",
+        "correspondence": {
+          "conclusion": "Lean 先存在量化两个相邻顶点，再以 `≤` 把自然数 k−1 的扩展自然数嵌入与补集诱导子图的色数比较，方向与原页的 ≥ 一致。",
+          "correspondence": "双语假设、题面和 Lean 逐项对应有限图、色数等式、排除完全子图、边见证、端点删除和余图色数下界。两个固定文件在审核提交上的字节摘要与本地一致。",
+          "definitions": "完全 k 顶点子图对应 `G.CliqueFree k` 所排除的 k 元团。`SimpleGraph` 的相邻关系表示边，`induce` 在两个端点所成集合的补集上保留全部原有邻接。",
+          "hypotheses": "冻结稿以有限简单图为论域，色数等于 k 且没有 k 元团。Lean 以 `Fintype`、`SimpleGraph`、色数等式和 `CliqueFree` 分别表达这些条件。",
+          "reviewer": "site-review-0Jw7rFeaiu_oazEj1pkiag8rU0uy5wnJ0C8yhfjMSqA",
+          "scope": "本条登记只固定问题 2 末段明确写出的删边端点特例。前文的一般划分猜想及两个奇圈情形提供研究背景，现有结果依各引文的图类与色数条件适用。",
+          "source_statement": "印刷第 361 页问题 2 末段以“Lovász further remarks”起首，明确写出 a=2 的特例。每个不含完全 k 顶点子图的 k 色图都须有一条边，使得删去两个端点后所得图的色数至少为 k−1。"
+        },
+        "dependencies": "固定 Lean 文件导入 Mathlib 并用其 `SimpleGraph`、`CliqueFree`、`chromaticNumber` 和 `induce` 定义陈述目标。此次评审核对固定字节和语义对应，正式编译与准入由题仓流程核验。",
+        "domains": "对任何具有 `Fintype` 实例的顶点类型和该类型上的简单图量化。k 取自然数，图的色数和比较中的下界 k−1在扩展自然数中表示。",
+        "evidence": {
+          "audit_sha256": "d317d30c346ce10e71dc222f3632ce9bb5926640e7a012f6800dc6cccadfc1f7",
+          "owner_pull_request": 1,
+          "proposal_sha256": "845413b267f147eba61bbcb187c282929b98fce85047ef63562f795bf2f3474b"
+        },
+        "nonvacuity": "五圈的色数为三，且没有三元团。对每个更大的 k，将五圈与 k−3 个两两相邻并与整圈相邻的顶点作图的联结，可得色数 k、团数 k−1 的图。",
+        "preparer": "site-publication-1aca16082423e3726b64e7eac1f7e85b06eecb99",
+        "reviewer": "site-review-0Jw7rFeaiu_oazEj1pkiag8rU0uy5wnJ0C8yhfjMSqA",
+        "source_sha256": "4c045160a82e3d34fae689c5eb16230b0204daf9dbf0215e4a8a6ea80af88815",
+        "target_digest": "844d56b6bdcc0b61b5ad05dd8f5a617b91e2d361b53fa29c406d4f920db2be4e"
+      },
+      "source": {
+        "authors": [
+          "László Lovász"
+        ],
+        "locator": "Paul Erdős, Problem 2, Theory of Graphs (1968), printed page 361, final paragraph beginning “Lovász further remarks”.",
+        "path": "README.md",
+        "prior_credit": "Lovász proposed this case in the account published by Erdős. Brown and Jung are credited for the case of chromatic number four and for the separate partition of five-chromatic graphs into two parts of chromatic number at least three. Mozhan and Stiebitz independently settled the edge endpoint case at chromatic number five. Balogh, Kostochka, Prince, and Stiebitz proved the partition conjecture for quasi-line graphs and for graphs with independence number two. Rolek and Song proved the double-critical conjecture through chromatic number eight for claw-free graphs. Song proved the partition conjecture under specified forbidden induced cycle conditions in 2019 and for even-hole-free graphs in a 2026 preprint.",
+        "revision": "1aca16082423e3726b64e7eac1f7e85b06eecb99",
+        "sha256": "4c045160a82e3d34fae689c5eb16230b0204daf9dbf0215e4a8a6ea80af88815"
+      },
+      "state": "ready",
+      "target_digest": "844d56b6bdcc0b61b5ad05dd8f5a617b91e2d361b53fa29c406d4f920db2be4e"
     }
   }
 }

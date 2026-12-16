@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "色数零、一、二分别有空团、单顶点团和由一条边给出的二元团，因此均不可能满足整个前件。",
+      "clause": "finite-simple-graph",
+      "conclusion": "固定 k 与图后，结论要求在同一个顶点类型中选出满足端点删除条件的一条边。",
+      "definitions": "`Fintype V` 给出有限顶点集，`SimpleGraph V` 给出无向、无环的简单图。",
+      "dependencies": "该条由 Lean 的自然数、有限类型实例和 Mathlib 的 `SimpleGraph` 表达。",
+      "hypotheses": "自然数额外写出 `3 ≤ k`，等价于只保留同时满足色数等于 k 且没有 k 元团的可能情形。",
+      "nonvacuity": "五圈提供色数为三的实例。五圈和完全图作联结可把该实例推广到任意 k≥3。",
+      "quantifiers": "原问的 Every 由顶点类型、有限类型实例、简单图和自然数 k 上的全称量词体现。",
+      "scope_and_credit": "有限简单图的论域与所引图论语境一致。原页将该特例归于洛瓦兹，由埃尔德什署名记载。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "有限顶点保证原图色数有限。自然数减一在 k≥3 时正好给出原问的整数阈值。",
+      "clause": "chromatic-number",
+      "conclusion": "余图色数下界中的 k 由原图色数决定，与前件绑定的是同一个自然数。",
+      "definitions": "`G.chromaticNumber` 表示顶点正确着色所需的最小颜色数，自然数 k 嵌入 `ℕ∞` 后与它比较。",
+      "dependencies": "使用 Mathlib 的图色数定义，以及自然数到扩展自然数的标准嵌入。",
+      "hypotheses": "原页的 k-chromatic 指色数恰为 k，冻结稿用等号，Lean 同样用等号。",
+      "nonvacuity": "五圈含奇圈所以至少需要三色，且可以三色着色，因而确实满足色数等式。",
+      "quantifiers": "对每个固定的图和自然数 k，色数等式作为存在量词之前的前件。",
+      "scope_and_credit": "该等式固定原问题的色数。Brown 和 Jung 的四色结果及 Mozhan 与 Stiebitz 的五色结果只覆盖对应的色数。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "完全图 K_k 在此前件被准确排除。删去其任意一条边的两个端点都会得到色数 k−2。",
+      "clause": "no-k-clique",
+      "conclusion": "余图色数下界只对满足这个缺团假设的图要求成立。",
+      "definitions": "`G.CliqueFree k` 排除 k 元两两相邻顶点集，这正对应原页所说的 complete k-gon。",
+      "dependencies": "依赖 Mathlib 的 k 元团及 `SimpleGraph.CliqueFree` 定义，不需要选择最大的团。",
+      "hypotheses": "完全 k 顶点子图的缺失与 χ(G)=k 同时要求。对有限图，这也等价于团数严格小于色数。",
+      "nonvacuity": "五圈没有三角形且需要三色，所以色数等式与缺团条件可以同时满足。",
+      "quantifiers": "每个候选图必须整体满足没有 k 元团这一前件，然后才要求存在删点见证。",
+      "scope_and_credit": "这是原页的明确限制。题名、图论学科标签、研究论文来源和猜想形式均对应本题的性质。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "在 k=3 的情形，无三角形的非二分图含长度至少五的奇圈，可选该圈上的一条边。",
+      "clause": "edge-witness",
+      "conclusion": "原文的 joined by an edge 对应 `G.Adj u v`，因此选中的顶点正是同一条边的两端。",
+      "definitions": "`G.Adj u v` 表示边 uv。简单图的邻接关系无自环，故相邻的两个端点必定不同。",
+      "dependencies": "Mathlib 的简单图邻接关系表达无向边，见证无需额外的边枚举或端点选择算法。",
+      "hypotheses": "相邻条件与余图色数界位于同一存在量词下，两个条件由同一对端点满足。",
+      "nonvacuity": "五圈的任一边都能作这个实例的见证，删去两个端点后，余下三点仍含边。",
+      "quantifiers": "每个满足前件的图只需存在一对顶点，且证实这对顶点相邻。",
+      "scope_and_credit": "此条锚定原段的 a=2 特例。任一色数至少为二的划分部分含边，因此各适用图类的一般划分结果可推出这一特例。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "给删去的两个端点各补一个新颜色可得余图色数至少为 k−2。因此一个反例中每条边删除端点后都恰好降二色。",
+      "clause": "remaining-chromatic-bound",
+      "conclusion": "印刷原页明确写 ≥ k−1。Lean 把 k−1 放在 `≤` 左侧，余图的色数放在右侧，准确给出该下界。",
+      "definitions": "`G.induce ({u, v} : Set V)ᶜ` 在原顶点集删去 u 和 v，再保留余下顶点之间的全部原边。",
+      "dependencies": "该比较使用 Mathlib 的诱导子图、集合补集与图色数。双临界的等价解释可在反例中取色数为 k 的连通分量。",
+      "hypotheses": "自然数 k 来自原图色数等式。`3 ≤ k` 保证 k−1 的自然数写法与原文算术一致。",
+      "nonvacuity": "从五圈删除相邻顶点后得到三顶点路径，路径色数正好是二，实现 k=3 时的下界。",
+      "quantifiers": "对存在量词选出的同一对端点比较余图色数，下界对每个满足前件的图都要求有一条实现它的边。",
+      "scope_and_credit": "Rolek 与 Song 的定理 1.6 涵盖六至八色的无爪图。Balogh 等的划分结论覆盖拟线图和独立数二的图。Song 的 2019 年定理限于独立数至少三且排除长度四至其两倍减一的诱导圈，2026 年预印本定理 1.5 覆盖无偶洞图。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "845413b267f147eba61bbcb187c282929b98fce85047ef63562f795bf2f3474b",
+  "repository": "lean4human/L4H-20261216-102759-F71A-TihanyConjectureDeletingEdgeEndpoints",
+  "reviewer_operation": "site-review-0Jw7rFeaiu_oazEj1pkiag8rU0uy5wnJ0C8yhfjMSqA",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "已核对原 PDF SHA-256 为 8a58070efe9b17b814581986873beb076f7baa2793c0005f37e4a38ea45320c5，并核读印刷第 361 页问题 2 末段。该段写明 a=2、k 色且无完全 k 顶点子图、边的两个端点、删除所得图和 ≥ k−1。冻结双语稿的题面和假设各语言共八处公式均由 KaTeX 0.19.1 渲染。一般命题仍开放。角色、来源年份、定位和站内标签与录入内容一致，所引部分结果均按原适用条件理解。",
+  "source_digest": "4c045160a82e3d34fae689c5eb16230b0204daf9dbf0215e4a8a6ea80af88815",
+  "target_id": "proposition"
+}
